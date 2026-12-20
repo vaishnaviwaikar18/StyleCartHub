@@ -2,7 +2,7 @@
 import { Link } from "react-router-dom";
 
 // Import category images
-import sareeImg from "../assets/images/saree.jpg";
+import sareeImg from "../assets/images/Saree.jpg";
 import kurtaImg from "../assets/images/kurti.jpg";
 import jeansImg from "../assets/images/jeans.jpg";
 import kurtasetsImg from "../assets/images/kurtasets.jpg";

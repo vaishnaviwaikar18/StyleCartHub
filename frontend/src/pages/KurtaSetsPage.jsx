@@ -2,22 +2,22 @@
 import { Link } from "react-router-dom";
 
 // Kurta Set 1
-import kurtaSet1_front from "../assets/images/KurtaSets/kurtaset1/front.jpg";
+import kurtaSet1_front from "../assets/images/Kurtas/Kurta1/front.jpg";
 
 // Kurta Set 2
-import kurtaSet2_front from "../assets/images/KurtaSets/kurtaset2/front.jpg";
+import kurtaSet2_front from "../assets/images/Kurtas/Kurta2/front.jpg";
 
 // Kurta Set 3
-import kurtaSet3_front from "../assets/images/KurtaSets/kurtaset3/front.jpg";
+import kurtaSet3_front from "../assets/images/Kurtas/Kurta3/front.jpg";
 
 // Kurta Set 4
-import kurtaSet4_front from "../assets/images/KurtaSets/kurtaset4/front.jpg";
+import kurtaSet4_front from "../assets/images/Kurtas/Kurta4/front.jpg";
 
 // Kurta Set 5
-import kurtaSet5_front from "../assets/images/KurtaSets/kurtaset5/front.jpg";
+import kurtaSet5_front from "../assets/images/Kurtas/Kurta5/front.jpg";
 
 // Kurta Set 6
-import kurtaSet6_front from "../assets/images/KurtaSets/kurtaset6/front.jpg";
+import kurtaSet6_front from "../assets/images/Kurtas/Kurta6/front.jpg";
 
 function KurtaSetsPage() {
   const products = [
