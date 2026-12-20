@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 
-// SAREE IMAGES
+
 import saree1 from "../assets/images/Sarees/saree1/front.jpg";
 import saree2 from "../assets/images/Sarees/saree2/front.jpg";
 import saree3 from "../assets/images/Sarees/saree3/front.jpg";
@@ -57,7 +57,7 @@ import dress4 from "../assets/images/Dresses/dress4/front.jpg";
 import dress5 from "../assets/images/Dresses/dress5/front.jpg";
 import dress6 from "../assets/images/Dresses/dress6/front.jpg";
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
 // --------------------------------------------------
 // PRODUCT COLLECTION
