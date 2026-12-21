@@ -1,0 +1,468 @@
+
+/* =========================================
+   CUSTOMIZE PAGE
+========================================= */
+
+.customize-page {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.customize-header {
+  margin-bottom: 20px;
+}
+
+.customize-header h2 {
+  margin: 0 0 8px;
+  font-size: 26px;
+}
+
+.customize-header p {
+  margin: 0;
+  color: #666;
+  line-height: 1.5;
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.customize-layout {
+  display: grid;
+  grid-template-columns: 100px minmax(240px, 280px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  width: 100%;
+}
+
+/* =========================================
+   TOOLBAR
+========================================= */
+
+.customize-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.customize-toolbar button {
+  width: 100%;
+  min-height: 65px;
+  padding: 10px 6px;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  background: #fff;
+  color: #333;
+  cursor: pointer;
+  font-size: 12px;
+  transition: 0.2s ease;
+}
+
+.customize-toolbar button:hover {
+  border-color: #a855f7;
+  background: #faf5ff;
+}
+
+.customize-toolbar button.active {
+  background: #f3e8ff;
+  border-color: #9333ea;
+  color: #7e22ce;
+  font-weight: 600;
+}
+
+/* =========================================
+   OPTIONS PANEL
+========================================= */
+
+.customize-options {
+  min-width: 0;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 14px;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+.customize-options h3 {
+  margin: 0 0 14px;
+  font-size: 17px;
+}
+
+.customize-options h3:not(:first-child) {
+  margin-top: 20px;
+}
+
+.customize-options hr {
+  margin: 20px 0;
+  border: 0;
+  border-top: 1px solid #eee;
+}
+
+.customize-help-text {
+  color: #666;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+/* =========================================
+   FORM ELEMENTS
+========================================= */
+
+.customize-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.customize-field input,
+.customize-field select,
+.customize-field textarea {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.customize-field input[type="color"] {
+  width: 100%;
+  height: 42px;
+  padding: 3px;
+  cursor: pointer;
+}
+
+.customize-field input[type="range"] {
+  width: 100%;
+}
+
+.customize-field textarea {
+  width: 100%;
+  min-height: 90px;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font: inherit;
+}
+
+/* =========================================
+   DESIGN AND JEWELLERY ITEMS
+========================================= */
+
+.customize-item-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.customize-item-button {
+  min-height: 45px;
+  padding: 10px;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.customize-item-button:hover {
+  border-color: #9333ea;
+  background: #faf5ff;
+}
+
+/* =========================================
+   BACKGROUND PRESETS
+========================================= */
+
+.customize-background-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.customize-background-presets button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #ccc;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+.customize-action-button,
+.customize-save-button {
+  width: 100%;
+  min-height: 42px;
+  margin-top: 10px;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #9333ea;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.customize-action-button:hover,
+.customize-save-button:hover {
+  background: #7e22ce;
+}
+
+.customize-action-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ai-preview-button {
+  background: #7c3aed;
+}
+
+.ai-generate-button {
+  background: #059669;
+}
+
+.ai-generate-button:hover {
+  background: #047857;
+}
+
+/* =========================================
+   AI RESULT
+========================================= */
+
+.customize-ai-result {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid #ddd6fe;
+  border-radius: 10px;
+  background: #faf5ff;
+  overflow-wrap: anywhere;
+}
+
+.customize-ai-result h4 {
+  margin-top: 0;
+}
+
+.customize-ai-result p,
+.customize-ai-result small {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.customize-error {
+  color: #dc2626;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.customize-success {
+  color: #059669;
+  font-weight: 600;
+}
+
+/* =========================================
+   PLACED ELEMENTS
+========================================= */
+
+.customize-placed-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+}
+
+.customize-placed-item span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.customize-placed-item button {
+  flex-shrink: 0;
+  border: none;
+  background: #fee2e2;
+  color: #b91c1c;
+  border-radius: 6px;
+  padding: 6px 9px;
+  cursor: pointer;
+}
+
+/* =========================================
+   PREVIEW PANEL
+========================================= */
+
+.customize-preview {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.customize-preview h3 {
+  margin: 0 0 14px;
+  font-size: 18px;
+}
+
+.customize-preview-stage {
+  position: relative;
+  width: min(100%, 430px);
+  aspect-ratio: 430 / 540;
+  height: auto;
+  overflow: hidden;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+}
+
+.customize-product-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.customize-paint-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.customize-placed-element {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  max-width: 90%;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+.customize-save-button {
+  max-width: 430px;
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 1024px) {
+  .customize-layout {
+    grid-template-columns: 1fr 2fr;
+    gap: 16px;
+  }
+
+  .customize-toolbar {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  .customize-toolbar button {
+    flex: 0 0 120px;
+    min-height: 48px;
+  }
+
+  .customize-options {
+    grid-column: 1;
+  }
+
+  .customize-preview {
+    grid-column: 2;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 650px) {
+  .customize-page {
+    padding: 14px;
+  }
+
+  .customize-header h2 {
+    font-size: 21px;
+  }
+
+  .customize-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .customize-toolbar {
+    grid-column: 1;
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
+  }
+
+  .customize-toolbar button {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 105px;
+    min-height: 44px;
+    padding: 9px 12px;
+    white-space: nowrap;
+  }
+
+  .customize-options,
+  .customize-preview {
+    grid-column: 1;
+    width: 100%;
+  }
+
+  .customize-options {
+    padding: 14px;
+  }
+
+  .customize-preview-stage {
+    width: 100%;
+    max-width: 430px;
+  }
+
+  .customize-save-button {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 380px) {
+  .customize-page {
+    padding: 10px;
+  }
+
+  .customize-header h2 {
+    font-size: 19px;
+  }
+
+  .customize-options {
+    padding: 11px;
+  }
+
+  .customize-item-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .customize-toolbar button {
+    min-width: 95px;
+    font-size: 11px;
+  }
+}

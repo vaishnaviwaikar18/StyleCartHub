@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-
+import "./CustomizePage.css";
 
 import saree1 from "../assets/images/Sarees/saree1/front.jpg";
 import saree2 from "../assets/images/Sarees/saree2/front.jpg";
@@ -725,35 +725,24 @@ productImage: product.image,
   // --------------------------------------------------
 
   return (
-    <div
-      style={{
-        padding: 25,
-        fontFamily: "Arial, sans-serif",
-        background: "#fffafc",
-        minHeight: "100vh",
-      }}
-    >
-      <h2>Customize Your {product.name}</h2>
-      <p>Product Price: ₹{product.price}</p>
+ <div
+  className="customize-page"
+  style={{
+    fontFamily: "Arial, sans-serif",
+    background: "#fffafc",
+    minHeight: "100vh",
+  }}
+>
+  <div className="customize-header">
+    <h2>Customize Your {product.name}</h2>
+    <p>Product Price: ₹{product.price}</p>
+  </div>
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "100px 280px minmax(300px, 1fr)",
-          gap: 20,
-          marginTop: 25,
-          alignItems: "start",
-        }}
-      >
+
+      <div className="customize-layout">
+        
         {/* TOOLBAR */}
-
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: 12,
-          }}
-        >
+<div className="customize-toolbar">
           {[
             ["designs", "🌸", "Designs"],
             ["jewels", "💎", "Jewellery"],
@@ -778,18 +767,11 @@ productImage: product.image,
             </button>
           ))}
         </div>
+       
 
         {/* OPTIONS PANEL */}
 
-        <div
-          style={{
-            padding: 15,
-            border: "1px solid #ddd",
-            borderRadius: 8,
-            background: "white",
-            minWidth: 0,
-          }}
-        >
+       <div className="customize-options">
           {activeTab === "designs" && (
             <>
               <h3>Choose Design</h3>
@@ -1136,27 +1118,12 @@ productImage: product.image,
 
         {/* PRODUCT PREVIEW */}
 
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            minWidth: 0,
-          }}
-        >
+      <div className="customize-preview">
           <h3>Live Preview</h3>
-
-          <div
-            style={{
-              width: "min(100%, 430px)",
-              height: 540,
-              position: "relative",
-              background: backdropColor,
-              overflow: "hidden",
-              border: "1px solid #ddd",
-              borderRadius: 10,
-            }}
-          >
+<div
+  className="customize-preview-stage"
+  style={{ background: backdropColor }}
+>
             <img
               src={generatedImage || product.image}
               alt={product.name}
