@@ -1,98 +1,71 @@
 
 import { Link } from "react-router-dom";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { CartContext } from "../context/CartContext";
 import { AuthContext } from "../context/AuthContext";
+import "./Navbar.css";
 
 function Navbar() {
   const { cartItems } = useContext(CartContext);
   const { user, logout } = useContext(AuthContext);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const totalItems = cartItems.reduce(
     (acc, item) => acc + item.quantity,
     0
   );
 
+  const closeMenu = () => setMenuOpen(false);
+
   return (
-    <nav
-      style={{
-        display: "flex",
-        justifyContent: "space-between",
-        padding: "15px 30px",
-        backgroundColor: "#000",
-        color: "#fff",
-        position: "sticky",
-        top: 0,
-        zIndex: 1000,
-      }}
-    >
-      <h2>StyleCartHub</h2>
+    <nav className="navbar">
+      <Link to="/" className="navbar-brand" onClick={closeMenu}>
+        StyleCartHub
+      </Link>
 
-      <div style={{ display: "flex", gap: "20px", alignItems: "center" }}>
-        <Link to="/" style={{ color: "#fff" }}>
-          Home
-        </Link>
+      <button
+        className="menu-toggle"
+        onClick={() => setMenuOpen(!menuOpen)}
+        aria-label="Toggle navigation menu"
+        aria-expanded={menuOpen}
+      >
+        {menuOpen ? "✕" : "☰"}
+      </button>
 
-        <Link to="/categories" style={{ color: "#fff" }}>
-          Shop
-        </Link>
-
-        <Link to="/my-customizations" style={{ color: "#fff" }}>
+      <div className={`navbar-links ${menuOpen ? "active" : ""}`}>
+        <Link to="/" onClick={closeMenu}>Home</Link>
+        <Link to="/categories" onClick={closeMenu}>Shop</Link>
+        <Link to="/my-customizations" onClick={closeMenu}>
           My Customizations
         </Link>
+        <Link to="/my-orders" onClick={closeMenu}>My Orders</Link>
 
-        <Link to="/my-orders" style={{ color: "#fff" }}>
-          My Orders
-        </Link>
-
-        <Link to="/cart" style={{ color: "#fff", position: "relative" }}>
+        <Link to="/cart" className="cart-link" onClick={closeMenu}>
           Cart
-
           {totalItems > 0 && (
-            <span
-              style={{
-                position: "absolute",
-                top: "-8px",
-                right: "-10px",
-                backgroundColor: "red",
-                color: "#fff",
-                borderRadius: "50%",
-                padding: "2px 6px",
-                fontSize: "12px",
-                fontWeight: "bold",
-              }}
-            >
-              {totalItems}
-            </span>
+            <span className="cart-count">{totalItems}</span>
           )}
         </Link>
 
         {!user ? (
-          <Link to="/login" style={{ color: "#fff" }}>
-            Login
-          </Link>
+          <Link to="/login" onClick={closeMenu}>Login</Link>
         ) : (
-          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-           <img
-  src={user.avatar || "https://ui-avatars.com/api/?name=" + encodeURIComponent(user.name || "User") + "&background=db2777&color=fff"}
-  alt="avatar"
-  style={{
-    width: "35px",
-    height: "35px",
-    borderRadius: "50%",
-    objectFit: "cover",
-  }}
-/>
+          <div className="navbar-user">
+            <img
+              src={
+                user.avatar ||
+                "https://ui-avatars.com/api/?name=" +
+                  encodeURIComponent(user.name || "User") +
+                  "&background=db2777&color=fff"
+              }
+              alt="User avatar"
+            />
             <span>{user.name}</span>
-
             <button
-              onClick={logout}
-              style={{
-                padding: "5px 10px",
-                cursor: "pointer",
-                backgroundColor: "red",
-                border: "none",
-                color: "#fff",
+              className="logout-button"
+              onClick={() => {
+                logout();
+                closeMenu();
               }}
             >
               Logout
