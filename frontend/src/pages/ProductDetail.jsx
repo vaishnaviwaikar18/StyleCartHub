@@ -2,6 +2,7 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useContext, useState, useEffect } from "react";
 import { CartContext } from "../context/CartContext";
+import "./ProductDetail.css";
 
 // Existing Saree images
 import saree1_front from "../assets/images/Sarees/saree1/front.jpg";
@@ -301,167 +302,102 @@ function ProductDetail() {
 
   const imageLabels = ["Front", "Back", "Left", "Right"];
 
-  return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "minmax(0, 1.3fr) minmax(280px, 0.7fr)",
-        gap: "50px",
-        padding: "40px 5%",
-        alignItems: "start",
-      }}
-    >
-      {/* LEFT - IMAGE GALLERY */}
-      <div style={{ width: "100%", minWidth: 0 }}>
+return (
+  <div className="product-detail-layout">
 
-        {/* MAIN SELECTED IMAGE */}
-        <div
-          style={{
-            width: "100%",
-            height: "650px",
-            background: "#f7f7f7",
-            borderRadius: "12px",
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            overflow: "hidden",
-          }}
-        >
-          {selectedImage && (
-            <img
-              src={selectedImage}
-              alt={`${product.name} ${imageLabels[selectedImageIndex] || "view"}`}
-              style={{
-                width: "100%",
-                height: "100%",
-                objectFit: "contain",
-                padding: "10px",
-                boxSizing: "border-box",
-              }}
-            />
-          )}
-        </div>
+    {/* LEFT - IMAGE GALLERY */}
+    <div className="product-gallery">
 
-        {/* CLICKABLE THUMBNAILS */}
-        <div
-          style={{
-            display: "flex",
-            gap: "15px",
-            marginTop: "20px",
-            flexWrap: "wrap",
-          }}
-        >
-          {product.images.map((img, index) => (
-            <button
-              key={index}
-              onClick={() => setSelectedImageIndex(index)}
-              style={{
-                width: "100px",
-                height: "120px",
-                padding: "4px",
-                background: "white",
-                border:
-                  selectedImageIndex === index
-                    ? "2px solid black"
-                    : "1px solid #ddd",
-                borderRadius: "8px",
-                cursor: "pointer",
-                overflow: "hidden",
-              }}
-              title={imageLabels[index] || `View ${index + 1}`}
-            >
-              <img
-                src={img}
-                alt={imageLabels[index] || `View ${index + 1}`}
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "contain",
-                }}
-              />
-            </button>
-          ))}
-        </div>
-
-        {/* VIEW LABELS */}
-        <p style={{ color: "#666", marginTop: "10px" }}>
-          Selected view: {imageLabels[selectedImageIndex] || `View ${selectedImageIndex + 1}`}
-        </p>
+      {/* MAIN SELECTED IMAGE */}
+      <div className="product-main-image">
+        {selectedImage && (
+          <img
+            className="product-main-image-content"
+            src={selectedImage}
+            alt={`${product.name} ${
+              imageLabels[selectedImageIndex] || "view"
+            }`}
+          />
+        )}
       </div>
 
-      {/* RIGHT - PRODUCT DETAILS */}
-      <div style={{ paddingTop: "20px" }}>
-        <h2 style={{ fontSize: "30px" }}>{product.name}</h2>
+      {/* CLICKABLE THUMBNAILS */}
+      <div className="product-thumbnails">
+        {product.images.map((img, index) => (
+          <button
+            key={index}
+            className="product-thumbnail"
+            onClick={() => setSelectedImageIndex(index)}
+            style={{
+              border:
+                selectedImageIndex === index
+                  ? "2px solid black"
+                  : "1px solid #ddd",
+            }}
+            title={imageLabels[index] || `View ${index + 1}`}
+          >
+            <img
+              src={img}
+              alt={imageLabels[index] || `View ${index + 1}`}
+            />
+          </button>
+        ))}
+      </div>
 
-        <h3 style={{ fontSize: "25px", marginTop: "20px" }}>
-          ₹ {product.price}
-        </h3>
+      {/* VIEW LABELS */}
+      <p style={{ color: "#666", marginTop: "10px" }}>
+        Selected view:{" "}
+        {imageLabels[selectedImageIndex] ||
+          `View ${selectedImageIndex + 1}`}
+      </p>
+    </div>
 
-        <p style={{ color: "#666", marginTop: "15px" }}>
-          Category: {product.category}
-        </p>
+    {/* RIGHT - PRODUCT DETAILS */}
+    <div className="product-information">
+      <h2>{product.name}</h2>
 
-        <p style={{ marginTop: "20px", color: "#555" }}>
-          Select different product views using the images.
-        </p>
+      <h3>₹ {product.price}</h3>
 
-        {/* ACTION BUTTONS */}
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: "15px",
-            marginTop: "35px",
-          }}
+      <p style={{ color: "#666", marginTop: "15px" }}>
+        Category: {product.category}
+      </p>
+
+      <p style={{ marginTop: "20px", color: "#555" }}>
+        Select different product views using the images.
+      </p>
+
+      {/* ACTION BUTTONS */}
+      <div className="product-actions">
+
+        <button
+          onClick={() => navigate(`/customize/${product.id}`)}
+          style={{ background: "black", color: "white" }}
         >
-          <button
-            onClick={() => navigate(`/customize/${product.id}`)}
-            style={{
-              padding: "15px",
-              background: "black",
-              color: "white",
-              border: "none",
-              cursor: "pointer",
-              borderRadius: "5px",
-            }}
-          >
-            Customize with AI
-          </button>
+          Customize with AI
+        </button>
 
-          <button
-            onClick={() => addToCart(product)}
-            style={{
-              padding: "15px",
-              background: "green",
-              color: "white",
-              border: "none",
-              cursor: "pointer",
-              borderRadius: "5px",
-            }}
-          >
-            Add to Cart
-          </button>
+        <button
+          onClick={() => addToCart(product)}
+          style={{ background: "green", color: "white" }}
+        >
+          Add to Cart
+        </button>
 
-          <button
-            onClick={() => {
-              addToCart(product);
-              navigate("/checkout");
-            }}
-            style={{
-              padding: "15px",
-              background: "orange",
-              color: "white",
-              border: "none",
-              cursor: "pointer",
-              borderRadius: "5px",
-            }}
-          >
-            Buy Now
-          </button>
-        </div>
+        <button
+          onClick={() => {
+            addToCart(product);
+            navigate("/checkout");
+          }}
+          style={{ background: "orange", color: "white" }}
+        >
+          Buy Now
+        </button>
+
       </div>
     </div>
-  );
+  </div>
+);
+
 }
 
 export default ProductDetail;
