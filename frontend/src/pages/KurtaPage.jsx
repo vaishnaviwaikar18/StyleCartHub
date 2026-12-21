@@ -1,13 +1,11 @@
 
 import { Link } from "react-router-dom";
-
-import kurta1_front from "../assets/images/Kurtas/kurta1/front.jpg";
-import kurta2_front from "../assets/images/Kurtas/kurta2/front.jpg";
-import kurta3_front from "../assets/images/Kurtas/kurta3/front.jpg";
-import kurta4_front from "../assets/images/Kurtas/kurta4/front.jpg";
-import kurta5_front from "../assets/images/Kurtas/kurta5/front.jpg";
-import kurta6_front from "../assets/images/Kurtas/kurta6/front.jpg";
-
+import kurta1_front from "../assets/images/Kurtas/Kurta1/front.jpg";
+import kurta2_front from "../assets/images/Kurtas/Kurta2/front.jpg";
+import kurta3_front from "../assets/images/Kurtas/Kurta3/front.jpg";
+import kurta4_front from "../assets/images/Kurtas/Kurta4/front.jpg";
+import kurta5_front from "../assets/images/Kurtas/Kurta5/front.jpg";
+import kurta6_front from "../assets/images/Kurtas/Kurta6/front.jpg";
 function KurtaPage() {
   const products = [
     { id: 101, name: "Pink Embroidered Kurta", price: 1500, image: kurta1_front },
