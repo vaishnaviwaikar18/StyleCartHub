@@ -27,11 +27,16 @@ app = FastAPI(
     description="AI-powered fashion customization API",
     version="1.2.0",
 )
-FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173")
+
+FRONTEND_URL = os.getenv(
+    "FRONTEND_URL",
+    "https://style-cart-hub.vercel.app"
+)
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
+        "https://style-cart-hub.vercel.app",
         FRONTEND_URL,
         "http://localhost:5173",
         "http://127.0.0.1:5173",
@@ -40,6 +45,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 
 # --------------------------------------------------
 # IMAGE VALIDATION
